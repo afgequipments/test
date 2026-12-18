@@ -50,6 +50,7 @@
 
 	function requestRemove(product: Product) {
 		pendingRemoveProduct = product;
+		cartOpen = false;
 		removeDialogOpen = true;
 	}
 
@@ -57,19 +58,26 @@
 		if (!pendingRemoveProduct) return;
 		const removed = cart.removeItem(pendingRemoveProduct.id);
 		removeDialogOpen = false;
+		pendingRemoveProduct = null;
 		if (removed) {
 			toast.info(`Removed ${removed.name} from cart.`);
 		}
-		pendingRemoveProduct = null;
+		if (cart.items.length > 0) {
+			cartOpen = true;
+		}
 	}
 
 	function cancelRemove() {
 		removeDialogOpen = false;
 		pendingRemoveProduct = null;
+		if (cart.items.length > 0) {
+			cartOpen = true;
+		}
 	}
 
 	function openCheckout() {
 		if (cart.items.length === 0) return;
+		cartOpen = false;
 		checkoutDialogOpen = true;
 	}
 </script>
